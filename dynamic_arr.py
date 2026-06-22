@@ -1,4 +1,4 @@
-class MyArrayList:
+class ArrayList:
     def __init__(self, initial_capacity=10):
         """
         Initialize the ArrayList with an initial capacity.
@@ -83,7 +83,8 @@ class MyArrayList:
         """
         Resize the internal array when capacity is reached.
         """
-        new_capacity = (self._capacity * 2)
+        CAPACITY_MULTIPLIER = 2
+        new_capacity = (self._capacity * CAPACITY_MULTIPLIER) if self._capacity else 1
         new_arr = [None] * new_capacity
             
         for i in range(self._size):
@@ -97,7 +98,7 @@ class MyArrayList:
             print(self._arr[i], end=" ")
 
 
-arr1 = MyArrayList(10)
+arr1 = ArrayList(10)
 
 for i in range(16):
     arr1.add(i)
